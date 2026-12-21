@@ -148,12 +148,12 @@ a {
   background-color: var(--green-dark);
 }
 
-/* CDN Image URL for stable background rendering */
+/* Background photo: small version for phones, bigger one for wide screens */
 .hero-bg {
   position: absolute;
   inset: 0;
   z-index: 0;
-  background-image: url("https://cdn.jsdelivr.net/gh/intarepride-tech/mugisha1@main/public/images/Golden%20Corn%20Basket%20in%20Sunlit%20Field.png");
+  background-image: url("img/hero-small.webp");
   background-size: cover;
   background-position: center center;
   background-repeat: no-repeat;
@@ -708,3 +708,9 @@ a {
 }
 
 
+
+@media (min-width: 801px) {
+  .hero-bg {
+    background-image: url("img/hero.webp");
+  }
+}

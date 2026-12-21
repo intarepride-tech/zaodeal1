@@ -20,6 +20,17 @@
     property="og:description"
     content="Zao Deal igurisha imyaka n'umusaruro w'ibikomoka ku buhinzi mu Rwanda."
   >
+  <meta property="og:image" content="https://zaodealer.com/img/hero.webp">
+  <meta name="theme-color" content="#14532d">
+  <!-- Start downloading the background photo straight away -->
+  <link
+    rel="preload"
+    as="image"
+    href="img/hero.webp"
+    imagesrcset="img/hero-small.webp 800w, img/hero.webp 1600w"
+    imagesizes="100vw"
+    fetchpriority="high"
+  >
   <link
     rel="stylesheet"
     href="index.css"
@@ -93,7 +104,9 @@
           <a href="#stock" class="hero-cat">
             <span class="hero-cat-thumb">
               <img
-                src="https://zaodealfarmer.pages.dev/images/ibigori.jpg"
+                src="img/thumbs/ibigori.webp"
+                width="56"
+                height="56"
                 alt="Ibigori"
                 loading="lazy"
               >
@@ -107,7 +120,9 @@
           <a href="#stock" class="hero-cat">
             <span class="hero-cat-thumb">
               <img
-                src="https://zaodealfarmer.pages.dev/images/colta.png"
+                src="img/thumbs/colta.webp"
+                width="56"
+                height="56"
                 alt="Ibishyimbo"
                 loading="lazy"
               >
@@ -121,7 +136,9 @@
           <a href="#stock" class="hero-cat">
             <span class="hero-cat-thumb">
               <img
-                src="https://zaodealfarmer.pages.dev/images/amasaka.jpg"
+                src="img/thumbs/amasaka.webp"
+                width="56"
+                height="56"
                 alt="Amasaka"
                 loading="lazy"
               >
@@ -137,7 +154,9 @@
           <a href="#stock" class="hero-cat" aria-hidden="true">
             <span class="hero-cat-thumb">
               <img
-                src="https://zaodealfarmer.pages.dev/images/ibigori.jpg"
+                src="img/thumbs/ibigori.webp"
+                width="56"
+                height="56"
                 alt="Ibigori"
                 loading="lazy"
               >
@@ -151,7 +170,9 @@
           <a href="#stock" class="hero-cat" aria-hidden="true">
             <span class="hero-cat-thumb">
               <img
-                src="https://zaodealfarmer.pages.dev/images/colta.png"
+                src="img/thumbs/colta.webp"
+                width="56"
+                height="56"
                 alt="Ibishyimbo"
                 loading="lazy"
               >
@@ -165,7 +186,9 @@
           <a href="#stock" class="hero-cat" aria-hidden="true">
             <span class="hero-cat-thumb">
               <img
-                src="https://zaodealfarmer.pages.dev/images/amasaka.jpg"
+                src="img/thumbs/amasaka.webp"
+                width="56"
+                height="56"
                 alt="Amasaka"
                 loading="lazy"
               >
@@ -397,34 +420,35 @@
     */
     const cropIcons = {
       "Ibigori": "🌽",
-      "Ibishyimbo": "🫘",
+      // 🫘 shows as an empty box on many Android phones, so use a seedling.
+      "Ibishyimbo": "🌱",
       "Amasaka": "🌾"
     };
     /*
       Base URL where the image files actually live.
-      They are hosted on the farmer site,
-      NOT on this buyer site.
+      Small, fast versions of the photos are
+      kept on this site in the img/ folder.
     */
-    const IMAGE_BASE = "https://zaodealfarmer.pages.dev";
+    const IMAGE_BASE = ""; // images now live on this site, in /img
     /*
       Bean variety → image.
       Each bean card is grouped by product + variety,
       so this is what we use first.
     */
     const varietyImages = {
-      "shyushya": "images/Shyushya.png",
-      "colta":    "images/colta.png",
-      "zahabu":   "images/zahabu.png",
-      "mutiki":   "images/Mutiki.png"
+      "shyushya": "img/crops/shyushya.webp",
+      "colta":    "img/crops/colta.webp",
+      "zahabu":   "img/crops/zahabu.webp",
+      "mutiki":   "img/crops/mutiki.webp"
     };
     /*
       Fallback when the card has no variety
       (Ibigori, Amasaka, plain Ibishyimbo).
     */
     const cropImages = {
-      "Ibigori":    "images/ibigori.jpg",
-      "Ibishyimbo": "images/colta.png",
-      "Amasaka":    "images/amasaka.jpg"
+      "Ibigori":    "img/crops/ibigori.webp",
+      "Ibishyimbo": "img/crops/colta.webp",
+      "Amasaka":    "img/crops/amasaka.webp"
     };
     /*
       Convert quantity to a friendly display.
@@ -505,7 +529,7 @@
           ? stock.media_url
           : (varietyImages[varietyKey] ||
              cropImages[product] ||
-             "images/ibigori.jpg")
+             "img/crops/ibigori.webp")
       );
       const quantity = formatQuantity(
         stock.quantity,
@@ -521,8 +545,11 @@
           <img
             src="${escapeHtml(image)}"
             alt="${escapeHtml(product)}${variety ? " - " + escapeHtml(variety) : ""} ya Zao Deal"
+            width="640"
+            height="400"
             loading="lazy"
-            onerror="this.onerror=null;this.src='https://zaodealfarmer.pages.dev/images/ibigori.jpg';"
+            decoding="async"
+            onerror="this.onerror=null;this.src='/img/crops/ibigori.webp';"
           >
           <span class="availability">
             Stock
