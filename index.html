@@ -290,6 +290,55 @@
       </div>
     </section>
 
+    <!-- FARMER APP DOWNLOAD -->
+    <section class="farmer-app" id="app">
+      <div class="container">
+        <div class="farmer-app-card">
+          <img
+            class="farmer-app-icon"
+            src="img/app-icon.webp"
+            width="72"
+            height="72"
+            alt="App ya Zao Deal"
+            loading="lazy"
+          >
+          <div class="farmer-app-text">
+            <span class="section-label">URI UMUHINZI?</span>
+            <h2>Ufite umusaruro wo kugurisha?</h2>
+            <p>
+              Kuramo app ya Zao Deal, utubwire ibyo ufite
+              n'aho biri, tukaguhuza n'abaguzi.
+            </p>
+          </div>
+          <div class="farmer-app-actions">
+            <a
+              href="https://github.com/intarepride-tech/mugisha1/releases/latest/download/zao-deal.apk"
+              class="farmer-app-button"
+              id="farmer-app-download"
+              rel="noopener"
+            >
+              <svg viewBox="0 0 24 24" width="20" height="20" fill="currentColor" aria-hidden="true" focusable="false">
+                <path d="M12 3a1 1 0 0 1 1 1v9.59l3.3-3.3a1 1 0 1 1 1.4 1.42l-5 5a1 1 0 0 1-1.4 0l-5-5a1 1 0 1 1 1.4-1.42l3.3 3.3V4a1 1 0 0 1 1-1ZM5 19a1 1 0 0 1 1-1h12a1 1 0 1 1 0 2H6a1 1 0 0 1-1-1Z"/>
+              </svg>
+              <span>Kuramo App (Android)</span>
+            </a>
+            <span class="farmer-app-meta" id="farmer-app-meta">Ni ubuntu · hafi 25 MB</span>
+            <p class="farmer-app-ios" id="farmer-app-ios" hidden>
+              Kuri iPhone ntiraboneka. Twandikire kuri WhatsApp.
+            </p>
+          </div>
+          <details class="farmer-app-help">
+            <summary>Uko wayishyira kuri telefone</summary>
+            <ol>
+              <li>Kanda <strong>Kuramo App</strong>, utegereze ko <em>zao-deal.apk</em> irangira.</li>
+              <li>Fungura iyo file. Telefone nibaza, emera <strong>“Install unknown apps”</strong> kuri Chrome.</li>
+              <li>Kanda <strong>Install</strong>, hanyuma ufungure <strong>Zao Deal</strong>.</li>
+            </ol>
+          </details>
+        </div>
+      </div>
+    </section>
+
     <!-- FINAL CTA -->
     <section class="final-cta">
       <div class="container">
@@ -401,6 +450,7 @@
           </span>
         </a>
       </div>
+      <a href="#app" class="footer-app-link">📱 App y'abahinzi (Android)</a>
       <div class="footer-bottom">
         © 2026 Zao Deal. All rights reserved.
       </div>
@@ -678,6 +728,22 @@
       Start loading stock.
     */
     loadStock();
+
+    /*
+      The farmer app is Android only for now:
+      on iPhone/iPad, swap the button for a short note.
+    */
+    (function () {
+      const isApple = /iPhone|iPad|iPod/i.test(navigator.userAgent) ||
+        (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+      if (!isApple) return;
+      const btn = document.getElementById("farmer-app-download");
+      const note = document.getElementById("farmer-app-ios");
+      const meta = document.getElementById("farmer-app-meta");
+      if (btn) btn.hidden = true;
+      if (meta) meta.hidden = true;
+      if (note) note.hidden = false;
+    })();
   </script>
 
 

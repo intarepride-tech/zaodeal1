@@ -714,3 +714,137 @@ a {
     background-image: url("img/hero.webp");
   }
 }
+
+/* ==========================================
+   FARMER APP DOWNLOAD
+   ========================================== */
+.farmer-app {
+  padding: 0 0 70px;
+  background: #edf5ef;
+}
+
+.farmer-app-card {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 16px 18px;
+  align-items: center;
+  background: var(--surface);
+  border: 1px solid var(--border-color);
+  border-radius: var(--radius-card);
+  box-shadow: var(--shadow-sm);
+  padding: 24px;
+}
+
+.farmer-app-icon {
+  width: 72px;
+  height: 72px;
+  border-radius: 50%;
+  box-shadow: 0 4px 12px rgba(0, 150, 64, 0.25);
+}
+
+.farmer-app-text .section-label {
+  margin-bottom: 4px;
+}
+
+.farmer-app-text h2 {
+  font-size: clamp(20px, 3vw, 26px);
+  font-weight: 900;
+  color: var(--green-dark);
+  margin: 0 0 6px;
+  line-height: 1.2;
+}
+
+.farmer-app-text p {
+  color: var(--text-muted);
+  font-size: 15px;
+  margin: 0;
+}
+
+.farmer-app-actions {
+  grid-column: 1 / -1;
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 6px;
+}
+
+.farmer-app-button {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 10px;
+  background: var(--green-main);
+  color: #fff;
+  padding: 14px 24px;
+  border-radius: var(--radius-pill);
+  font-weight: 800;
+  font-size: 16px;
+  transition: transform 0.2s var(--ease), background 0.2s var(--ease);
+}
+
+.farmer-app-button:hover {
+  background: var(--green-dark);
+  transform: translateY(-2px);
+}
+
+.farmer-app-button[hidden] {
+  display: none;
+}
+
+.farmer-app-meta {
+  text-align: center;
+  font-size: 13px;
+  color: var(--text-muted);
+}
+
+.farmer-app-ios {
+  margin: 0;
+  text-align: center;
+  font-size: 14px;
+  color: var(--text-muted);
+}
+
+.farmer-app-help {
+  grid-column: 1 / -1;
+  border-top: 1px solid var(--border-color);
+  padding-top: 12px;
+  font-size: 14px;
+  color: var(--text-dark);
+}
+
+.farmer-app-help summary {
+  cursor: pointer;
+  font-weight: 700;
+  color: var(--green-main);
+}
+
+.farmer-app-help ol {
+  margin: 10px 0 0;
+  padding-left: 20px;
+  display: grid;
+  gap: 6px;
+  color: var(--text-muted);
+}
+
+@media (min-width: 720px) {
+  .farmer-app-card {
+    grid-template-columns: auto 1fr auto;
+    padding: 28px 32px;
+  }
+  .farmer-app-actions {
+    grid-column: auto;
+    align-items: center;
+  }
+}
+
+.footer-app-link {
+  display: inline-block;
+  margin: 4px 0 18px;
+  font-size: 14px;
+  font-weight: 700;
+  color: rgba(255, 255, 255, 0.85);
+}
+
+.footer-app-link:hover {
+  color: #fff;
+}
